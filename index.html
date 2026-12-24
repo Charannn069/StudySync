@@ -75,7 +75,7 @@ let activeQuiz=[];
 function buildQuiz(){
  const intro=$('quizIntro'),area=$('quizQuestions'),result=$('quizResult');
  const stop=new Set('about after again also and are because been before being between both but can could did does each from have into just more most much must near only other our out over said same should some such than that the their them then there these they this those through too under very was were what when where which while with would your you for not'.split(' '));
- const sentences=notes.flatMap(n=>String(n.body||'').split(/[.!?\\n]+/).map(s=>s.trim()).filter(s=>s.split(/\\s+/).length>=6));
+ const sentences=notes.flatMap(n=>String(n.body||'').split(/[.!?\n]+/).map(s=>s.trim()).filter(s=>s.split(/\s+/).length>=6));
  const candidates=sentences.map(sentence=>{
   const words=sentence.match(/[A-Za-z][A-Za-z'-]{3,}/g)||[];
   const key=words.filter(w=>!stop.has(w.toLowerCase())).sort((a,b)=>b.length-a.length)[0];
