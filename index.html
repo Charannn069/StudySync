@@ -27,7 +27,8 @@
 const store={tasks:'studysync_tasks_v1',slots:'studysync_slots_v1',exams:'studysync_exams_v1',notes:'studysync_notes_v1',theme:'studysync_theme_v1'};
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let tasks=read(store.tasks),slots=read(store.slots),exams=read(store.exams),notes=read(store.notes),filter='all';
-const activityKey='studysync_activity_v1';let activity=read(activityKey);\nfunction logActivity(type,minutes=0){const day=iso(new Date());let entry=activity.find(x=>x.date===day);if(!entry){entry={date:day,focusMinutes:0,tasksCompleted:0};activity.push(entry)}if(type==='focus')entry.focusMinutes+=minutes;if(type==='task')entry.tasksCompleted+=1;activity=activity.slice(-365);write(activityKey,activity);renderAnalytics()}
+const activityKey='studysync_activity_v1';let activity=read(activityKey);
+function logActivity(type,minutes=0){const day=iso(new Date());let entry=activity.find(x=>x.date===day);if(!entry){entry={date:day,focusMinutes:0,tasksCompleted:0};activity.push(entry)}if(type==='focus')entry.focusMinutes+=minutes;if(type==='task')entry.tasksCompleted+=1;activity=activity.slice(-365);write(activityKey,activity);renderAnalytics()}
 const $=id=>document.getElementById(id),today=new Date(),iso=d=>{const x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)},todayISO=iso(today);
 $('date').textContent=today.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});const hour=today.getHours();$('greeting').textContent=(hour<12?'Good morning':hour<17?'Good afternoon':'Good evening')+' 👋';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
