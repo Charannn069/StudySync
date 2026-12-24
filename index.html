@@ -94,7 +94,7 @@ function buildQuiz(){
 function renderQuiz(){
  $('quizQuestions').innerHTML=activeQuiz.map((q,i)=>{
   const escaped=esc(q.sentence);
-  const prompt=escaped.replace(new RegExp('\\\\b'+q.key.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$('makePlan').onclick=generateStudyPlan;')+'\\\\b','i'),'________');
+  const prompt=escaped.replace(q.key,'________');
   return '<div class="item"><strong>'+(i+1)+'. '+prompt+'</strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+q.choices.map(choice=>'<button class="btn secondary" data-q="'+i+'" data-choice="'+esc(choice)+'" '+(q.answer?'disabled':'')+'>'+esc(choice)+'</button>').join('')+'</div><div class="muted" style="margin-top:7px">'+(q.answer?(q.answer.toLowerCase()===q.key.toLowerCase()?'Correct!':'Correct answer: '+esc(q.key)):'')+'</div></div>';
  }).join('');
  $('quizQuestions').querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{
